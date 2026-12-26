@@ -1,0 +1,198 @@
+[
+  {
+    "value": "axios",
+    "children": {
+      "ID": 1153178,
+      "Issue": "Axios Node HTTP adapter can use an inherited proxy after interceptor config cloning",
+      "URL": "https://github.com/advisories/GHSA-gcfj-64vw-6mp9",
+      "Severity": "high",
+      "Vulnerable Versions": ">=1.15.2 <1.18.0",
+      "Tree Versions": [
+        "1.16.0"
+      ],
+      "Dependents": [
+        "@coinbase/cdp-sdk@npm:1.52.0"
+      ]
+    }
+  },
+  {
+    "value": "axios",
+    "children": {
+      "ID": 1240604,
+      "Issue": "Axios: ReDoS (O(N²)) in shouldBypassProxy host normalization, reachable via untrusted redirect Location",
+      "URL": "https://github.com/advisories/GHSA-mghh-pgcx-3jjj",
+      "Severity": "high",
+      "Vulnerable Versions": ">=1.15.0 <1.20.0",
+      "Tree Versions": [
+        "1.16.0"
+      ],
+      "Dependents": [
+        "@coinbase/cdp-sdk@npm:1.52.0"
+      ]
+    }
+  },
+  {
+    "value": "axios",
+    "children": {
+      "ID": 1240605,
+      "Issue": "Axios: Prototype Pollution Gadget in axios toFormData Options",
+      "URL": "https://github.com/advisories/GHSA-x97p-jq2g-jp4f",
+      "Severity": "high",
+      "Vulnerable Versions": ">=1.15.1 <1.20.0",
+      "Tree Versions": [
+        "1.16.0"
+      ],
+      "Dependents": [
+        "@coinbase/cdp-sdk@npm:1.52.0"
+      ]
+    }
+  },
+  {
+    "value": "axios",
+    "children": {
+      "ID": 1240607,
+      "Issue": "Axios: HTTP/2 adapter bypasses configured DNS lookup and proxy controls",
+      "URL": "https://github.com/advisories/GHSA-3pq3-5fj3-cg6v",
+      "Severity": "high",
+      "Vulnerable Versions": ">=1.13.0 <1.20.0",
+      "Tree Versions": [
+        "1.16.0"
+      ],
+      "Dependents": [
+        "@coinbase/cdp-sdk@npm:1.52.0"
+      ]
+    }
+  },
+  {
+    "value": "axios",
+    "children": {
+      "ID": 1240608,
+      "Issue": "Axios: Denial of Service via Unhandled 'error' Event in HTTP/2 ClientHttp2Session Initialization",
+      "URL": "https://github.com/advisories/GHSA-542g-h47m-68v8",
+      "Severity": "high",
+      "Vulnerable Versions": ">=1.13.0 <1.20.0",
+      "Tree Versions": [
+        "1.16.0"
+      ],
+      "Dependents": [
+        "@coinbase/cdp-sdk@npm:1.52.0"
+      ]
+    }
+  },
+  {
+    "value": "axios",
+    "children": {
+      "ID": 1240628,
+      "Issue": "Axios: Node HTTP adapter prototype-pollution gadget allows request socket hijack via inherited createConnection",
+      "URL": "https://github.com/advisories/GHSA-m8m8-qj5v-23w3",
+      "Severity": "high",
+      "Vulnerable Versions": ">=1.15.2 <1.20.0",
+      "Tree Versions": [
+        "1.16.0"
+      ],
+      "Dependents": [
+        "@coinbase/cdp-sdk@npm:1.52.0"
+      ]
+    }
+  },
+  {
+    "value": "axios",
+    "children": {
+      "ID": 1254470,
+      "Issue": "axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup",
+      "URL": "https://github.com/advisories/GHSA-6746-99mh-37fc",
+      "Severity": "high",
+      "Vulnerable Versions": ">=1.7.6 <1.21.0",
+      "Tree Versions": [
+        "1.16.0"
+      ],
+      "Dependents": [
+        "@coinbase/cdp-sdk@npm:1.52.0"
+      ]
+    }
+  },
+  {
+    "value": "decode-uri-component",
+    "children": {
+      "ID": 1243857,
+      "Issue": "decode-uri-component vulnerable to denial of service via quadratic replacement of percent-encoded runs",
+      "URL": "https://github.com/advisories/GHSA-qr28-fpjm-wq7f",
+      "Severity": "high",
+      "Vulnerable Versions": "<=0.5.0",
+      "Tree Versions": [
+        "0.2.2"
+      ],
+      "Dependents": [
+        "query-string@npm:7.1.3"
+      ]
+    }
+  },
+  {
+    "value": "es-toolkit",
+    "children": {
+      "ID": 1254465,
+      "Issue": "es-toolkit `compat` `template` compiles attacker-controlled options into executable source (three injection sites)",
+      "URL": "https://github.com/advisories/GHSA-mc5p-3gj7-h877",
+      "Severity": "high",
+      "Vulnerable Versions": ">=1.26.0 <1.53.1",
+      "Tree Versions": [
+        "1.33.0"
+      ],
+      "Dependents": [
+        "@walletconnect/universal-provider@npm:2.21.1"
+      ]
+    }
+  },
+  {
+    "value": "ws",
+    "children": {
+      "ID": 1123259,
+      "Issue": "ws: Memory exhaustion DoS from tiny fragments and data chunks",
+      "URL": "https://github.com/advisories/GHSA-96hv-2xvq-fx4p",
+      "Severity": "high",
+      "Vulnerable Versions": ">=8.0.0 <8.21.0",
+      "Tree Versions": [
+        "8.18.0"
+      ],
+      "Dependents": [
+        "viem@virtual:01e5eb2b405d01a5ed616bb408fb5a44af1c10f366cedce9efb389ebe5a73ef43157306d5abc1edaec6c8791c5f108fb194b3edcab2f0aed2a5a2153b2200dc5#npm:2.23.2"
+      ]
+    }
+  },
+  {
+    "value": "ws",
+    "children": {
+      "ID": 1251030,
+      "Issue": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+      "URL": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+      "Severity": "high",
+      "Vulnerable Versions": ">=8.0.0 <8.23.0",
+      "Tree Versions": [
+        "8.18.0",
+        "8.21.0"
+      ],
+      "Dependents": [
+        "viem@virtual:01e5eb2b405d01a5ed616bb408fb5a44af1c10f366cedce9efb389ebe5a73ef43157306d5abc1edaec6c8791c5f108fb194b3edcab2f0aed2a5a2153b2200dc5#npm:2.23.2",
+        "viem@virtual:1bedf8fb8df51d5554effc46dcb039f235051b3818e2ed275865f4905ef4dbfc19a11fb7e929a0799447d1de285af08c2b5c373b6fa359226d02928c2979d44a#npm:2.57.3"
+      ]
+    }
+  },
+  {
+    "value": "zod",
+    "children": {
+      "ID": 1243066,
+      "Issue": "Zod can exhaust memory while validating oversized constrained collections",
+      "URL": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+      "Severity": "high",
+      "Vulnerable Versions": "<4.6.6",
+      "Tree Versions": [
+        "3.22.4",
+        "3.25.76"
+      ],
+      "Dependents": [
+        "@coinbase/cdp-sdk@npm:1.52.0",
+        "@reown/appkit-wallet@npm:1.7.8"
+      ]
+    }
+  }
+]

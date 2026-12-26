@@ -1,0 +1,72 @@
+{
+  "name": "ownware",
+  "version": "0.0.1",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "packages/*"
+    ]
+  },
+  "scripts": {
+    "account": "yarn workspace @ownware/hardhat account",
+    "account:generate": "yarn workspace @ownware/hardhat account:generate",
+    "account:import": "yarn workspace @ownware/hardhat account:import",
+    "account:reveal-pk": "yarn workspace @ownware/hardhat account:reveal-pk",
+    "chain": "yarn workspace @ownware/hardhat chain",
+    "compile": "yarn workspace @ownware/hardhat compile",
+    "deploy": "yarn workspace @ownware/hardhat deploy",
+    "fork": "yarn workspace @ownware/hardhat fork",
+    "format": "yarn workspace @ownware/nextjs format && yarn workspace @ownware/hardhat format && yarn workspace @ownware/sdk format",
+    "generate": "yarn workspace @ownware/hardhat account:generate",
+    "hardhat-verify": "yarn workspace @ownware/hardhat hardhat-verify",
+    "hardhat:account": "yarn workspace @ownware/hardhat account",
+    "hardhat:chain": "yarn workspace @ownware/hardhat chain",
+    "hardhat:check-types": "yarn workspace @ownware/hardhat check-types",
+    "hardhat:clean": "yarn workspace @ownware/hardhat clean",
+    "hardhat:compile": "yarn workspace @ownware/hardhat compile",
+    "hardhat:deploy": "yarn workspace @ownware/hardhat deploy",
+    "hardhat:flatten": "yarn workspace @ownware/hardhat flatten",
+    "hardhat:fork": "yarn workspace @ownware/hardhat fork",
+    "hardhat:format": "yarn workspace @ownware/hardhat format",
+    "hardhat:generate": "yarn workspace @ownware/hardhat generate",
+    "hardhat:hardhat-verify": "yarn workspace @ownware/hardhat hardhat-verify",
+    "hardhat:lint": "yarn workspace @ownware/hardhat lint",
+    "hardhat:lint-staged": "yarn workspace @ownware/hardhat lint-staged",
+    "hardhat:test": "yarn workspace @ownware/hardhat test",
+    "hardhat:verify": "yarn workspace @ownware/hardhat verify",
+    "postinstall": "husky",
+    "ipfs": "yarn workspace @ownware/nextjs ipfs",
+    "lint": "yarn workspace @ownware/nextjs lint && yarn workspace @ownware/hardhat lint",
+    "next:build": "yarn workspace @ownware/nextjs build",
+    "next:check-types": "yarn workspace @ownware/nextjs check-types",
+    "next:format": "yarn workspace @ownware/nextjs format",
+    "next:lint": "yarn workspace @ownware/nextjs lint",
+    "next:serve": "yarn workspace @ownware/nextjs serve",
+    "precommit": "lint-staged",
+    "skills": "yarn dlx skills@^1.9.0",
+    "start": "yarn workspace @ownware/nextjs dev",
+    "test": "yarn workspace @ownware/hardhat test && yarn sdk:test",
+    "vercel": "yarn workspace @ownware/nextjs vercel",
+    "vercel:login": "yarn workspace @ownware/nextjs vercel:login",
+    "vercel:yolo": "yarn workspace @ownware/nextjs vercel:yolo",
+    "verify": "yarn workspace @ownware/hardhat verify",
+    "sdk:test": "yarn workspace @ownware/sdk test",
+    "sdk:check-types": "yarn workspace @ownware/sdk check-types",
+    "seed": "yarn workspace @ownware/hardhat seed",
+    "test:integration": "yarn workspace @ownware/sdk test:integration",
+    "next:test-wallet": "yarn workspace @ownware/nextjs test:wallet",
+    "next:test-flows": "yarn workspace @ownware/nextjs test:flows",
+    "deploy:sepolia": "yarn deploy --network sepolia --tags Ownware"
+  },
+  "resolutions": {
+    "@coinbase/cdp-sdk": "1.52.0"
+  },
+  "devDependencies": {
+    "husky": "~9.1.7",
+    "lint-staged": "~16.4.0"
+  },
+  "packageManager": "yarn@4.18.1",
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

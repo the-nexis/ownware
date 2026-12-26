@@ -1,0 +1,7 @@
+Ownware Sample Software — version 1
+
+This license grants its current owner perpetual use of the Ownware demonstration application. The owner may freely transfer or resell the license without publisher approval. The publisher cannot revoke it or change these terms for existing licenses.
+
+The owner or an approved operator may delegate usage to a temporary user through ERC-4907. During an active delegation, only that user has application access. Delegation is revocable: the owner or approved operator may replace or clear it before expiry. A transfer to a different owner clears delegation immediately. Expiration restores the owner's usage rights automatically.
+
+The optional Ownware marketplace credits 5% of each resale to the original publisher. Direct transfers remain unrestricted and do not enforce royalties. The primary purchase price is 0.01 ETH. This is a local hackathon demonstration, not a license to third-party software.

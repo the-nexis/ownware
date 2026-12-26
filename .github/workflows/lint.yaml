@@ -1,0 +1,72 @@
+name: Checks
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  ci:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        os: [ubuntu-latest]
+        node: [lts/*]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@master
+
+      - name: Setup node env
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node }}
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --immutable
+      
+      - name: Compile and test contracts and SDK
+        run: yarn compile && yarn test
+
+      - name: Start local Hardhat and generate frontend deployment types
+        run: |
+          yarn chain > /tmp/ownware-chain.log 2>&1 &
+          node --input-type=module <<'JS'
+          import { setTimeout as delay } from "node:timers/promises";
+          let ready = false;
+          for (let attempt = 0; attempt < 60; attempt++) {
+            try {
+              const response = await fetch("http://127.0.0.1:8545", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_chainId", params: [] }),
+                signal: AbortSignal.timeout(1000),
+              });
+              ready = (await response.json()).result === "0x7a69";
+              if (ready) break;
+            } catch {}
+            await delay(500);
+          }
+          if (!ready) throw new Error("Local Hardhat did not start");
+          JS
+          yarn deploy --network default
+
+      - name: Run hardhat lint
+        run: yarn hardhat:lint --max-warnings=0
+
+      - name: Run nextjs lint
+        run: yarn next:lint --max-warnings=0
+
+      - name: Check typings on nextjs
+        run: yarn next:check-types
+
+      - name: Check typings on Hardhat and SDK
+        run: yarn hardhat:check-types && yarn sdk:check-types
+
+      - name: Build frontend
+        run: yarn next:build
