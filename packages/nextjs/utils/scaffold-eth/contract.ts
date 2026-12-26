@@ -143,11 +143,12 @@ export type FunctionNamesWithInputs<
   }
 >["name"];
 
-type Expand<T> = T extends object ? (T extends infer O ? { [K in keyof O]: O[K] } : never) : T;
-
-type UnionToIntersection<U> = Expand<(U extends any ? (k: U) => void : never) extends (k: infer I) => void ? I : never>;
-
 type OptionalTuple<T> = T extends readonly [infer H, ...infer R] ? readonly [H | undefined, ...OptionalTuple<R>] : T;
+
+// Overloads are alternatives: intersecting tuples with different lengths reduces them to never.
+export type ScaffoldFunctionArgs<TAbi extends Abi, TFunctionName extends string> = OptionalTuple<
+  AbiFunctionArguments<TAbi, TFunctionName>
+>;
 
 type UseScaffoldArgsParam<
   TContractName extends ContractName,
@@ -155,7 +156,7 @@ type UseScaffoldArgsParam<
 > =
   TFunctionName extends FunctionNamesWithInputs<TContractName>
     ? {
-        args: OptionalTuple<UnionToIntersection<AbiFunctionArguments<ContractAbi<TContractName>, TFunctionName>>>;
+        args: ScaffoldFunctionArgs<ContractAbi<TContractName>, TFunctionName>;
         value?: ExtractAbiFunction<ContractAbi<TContractName>, TFunctionName>["stateMutability"] extends "payable"
           ? bigint | undefined
           : undefined;

@@ -1,0 +1,372 @@
+{
+  "address": "0xab70b5ebccc0826faa637f272a0a5d9099e4b356",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "DuplicateProduct",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidProduct",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "UnknownProduct",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "productId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "publisher",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "key",
+          "type": "bytes32"
+        }
+      ],
+      "name": "ProductRegistered",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "productId",
+          "type": "uint256"
+        }
+      ],
+      "name": "getProduct",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "publisher",
+              "type": "address"
+            },
+            {
+              "internalType": "string",
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "termsURI",
+              "type": "string"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "termsHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "string",
+              "name": "licenseURI",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "price",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint96",
+              "name": "royaltyBps",
+              "type": "uint96"
+            }
+          ],
+          "internalType": "struct ProductRegistry.Product",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "productCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "productIds",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "key",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "string",
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "termsURI",
+          "type": "string"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "termsHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "string",
+          "name": "licenseURI",
+          "type": "string"
+        },
+        {
+          "internalType": "uint256",
+          "name": "price",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint96",
+          "name": "royaltyBps",
+          "type": "uint96"
+        }
+      ],
+      "name": "registerProduct",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "productId",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "contractName": "ProductRegistry",
+  "sourceName": "contracts/ProductRegistry.sol",
+  "bytecode": "0x6080604052348015600e575f5ffd5b506109d28061001c5f395ff3fe608060405234801561000f575f5ffd5b506004361061004a575f3560e01c806392c7ed1b1461004e578063b9db15b41461008b578063bf850e73146100ab578063e0f6ef87146100be575b5f5ffd5b61007861005c3660046105f1565b600260209081525f928352604080842090915290825290205481565b6040519081526020015b60405180910390f35b61009e610099366004610626565b6100c6565b604051610082919061066b565b6100786100b936600461074d565b61034f565b6100785f5481565b6101146040518060e001604052805f6001600160a01b0316815260200160608152602001606081526020015f8152602001606081526020015f81526020015f6001600160601b031681525090565b5f828152600160205260409020546001600160a01b031661014857604051631929b40d60e21b815260040160405180910390fd5b5f82815260016020818152604092839020835160e0810190945280546001600160a01b0316845291820180549184019161018190610825565b80601f01602080910402602001604051908101604052809291908181526020018280546101ad90610825565b80156101f85780601f106101cf576101008083540402835291602001916101f8565b820191905f5260205f20905b8154815290600101906020018083116101db57829003601f168201915b5050505050815260200160028201805461021190610825565b80601f016020809104026020016040519081016040528092919081815260200182805461023d90610825565b80156102885780601f1061025f57610100808354040283529160200191610288565b820191905f5260205f20905b81548152906001019060200180831161026b57829003601f168201915b50505050508152602001600382015481526020016004820180546102ab90610825565b80601f01602080910402602001604051908101604052809291908181526020018280546102d790610825565b80156103225780601f106102f957610100808354040283529160200191610322565b820191905f5260205f20905b81548152906001019060200180831161030557829003601f168201915b5050509183525050600582015460208201526006909101546001600160601b031660409091015292915050565b5f8a158061035b575088155b80610364575086155b8061036d575085155b80610376575083155b8061038b5750612710826001600160601b0316115b156103a95760405163a661c0e760e01b815260040160405180910390fd5b335f9081526002602090815260408083208e8452909152902054156103e157604051638cd3688160e01b815260040160405180910390fd5b5f5f81546103ee9061085d565b91905081905590508060025f336001600160a01b03166001600160a01b031681526020019081526020015f205f8d81526020019081526020015f20819055506040518060e00160405280336001600160a01b031681526020018b8b8080601f0160208091040260200160405190810160405280939291908181526020018383808284375f92019190915250505090825250604080516020601f8c018190048102820181019092528a815291810191908b908b90819084018382808284375f92019190915250505090825250602080820189905260408051601f890183900483028101830182528881529201919088908890819084018382808284375f92018290525093855250505060208083018790526001600160601b038616604093840152848252600180825292909120835181546001600160a01b0319166001600160a01b0390911617815590830151909182019061054990826108e1565b506040820151600282019061055e90826108e1565b50606082015160038201556080820151600482019061057d90826108e1565b5060a0820151600582015560c090910151600690910180546bffffffffffffffffffffffff19166001600160601b039092169190911790556040518b90339083907fb7aae76bf4fbc9926939fe5a49d407e6c40c89be4e5786248bf3d683d12880fc905f90a49a9950505050505050505050565b5f5f60408385031215610602575f5ffd5b82356001600160a01b0381168114610618575f5ffd5b946020939093013593505050565b5f60208284031215610636575f5ffd5b5035919050565b5f81518084528060208401602086015e5f602082860101526020601f19601f83011685010191505092915050565b602080825282516001600160a01b03168282015282015160e060408301525f9061069961010084018261063d565b90506040840151601f198483030160608501526106b6828261063d565b915050606084015160808401526080840151601f198483030160a08501526106de828261063d565b91505060a084015160c08401526001600160601b0360c08501511660e08401528091505092915050565b5f5f83601f840112610718575f5ffd5b50813567ffffffffffffffff81111561072f575f5ffd5b602083019150836020828501011115610746575f5ffd5b9250929050565b5f5f5f5f5f5f5f5f5f5f60e08b8d031215610766575f5ffd5b8a35995060208b013567ffffffffffffffff811115610783575f5ffd5b61078f8d828e01610708565b909a5098505060408b013567ffffffffffffffff8111156107ae575f5ffd5b6107ba8d828e01610708565b90985096505060608b0135945060808b013567ffffffffffffffff8111156107e0575f5ffd5b6107ec8d828e01610708565b90955093505060a08b0135915060c08b01356001600160601b0381168114610812575f5ffd5b809150509295989b9194979a5092959850565b600181811c9082168061083957607f821691505b60208210810361085757634e487b7160e01b5f52602260045260245ffd5b50919050565b5f6001820161087a57634e487b7160e01b5f52601160045260245ffd5b5060010190565b634e487b7160e01b5f52604160045260245ffd5b601f8211156108dc57805f5260205f20601f840160051c810160208510156108ba5750805b601f840160051c820191505b818110156108d9575f81556001016108c6565b50505b505050565b815167ffffffffffffffff8111156108fb576108fb610881565b61090f816109098454610825565b84610895565b6020601f821160018114610941575f831561092a5750848201515b5f19600385901b1c1916600184901b1784556108d9565b5f84815260208120601f198516915b828110156109705787850151825560209485019460019092019101610950565b508482101561098d57868401515f19600387901b60f8161c191681555b50505050600190811b0190555056fea26469706673582212209b14d66f6c866367c9478d28864b4bfba6a3cc1c8d5ef2541fc175e8046a546a64736f6c634300081e0033",
+  "deployedBytecode": "0x608060405234801561000f575f5ffd5b506004361061004a575f3560e01c806392c7ed1b1461004e578063b9db15b41461008b578063bf850e73146100ab578063e0f6ef87146100be575b5f5ffd5b61007861005c3660046105f1565b600260209081525f928352604080842090915290825290205481565b6040519081526020015b60405180910390f35b61009e610099366004610626565b6100c6565b604051610082919061066b565b6100786100b936600461074d565b61034f565b6100785f5481565b6101146040518060e001604052805f6001600160a01b0316815260200160608152602001606081526020015f8152602001606081526020015f81526020015f6001600160601b031681525090565b5f828152600160205260409020546001600160a01b031661014857604051631929b40d60e21b815260040160405180910390fd5b5f82815260016020818152604092839020835160e0810190945280546001600160a01b0316845291820180549184019161018190610825565b80601f01602080910402602001604051908101604052809291908181526020018280546101ad90610825565b80156101f85780601f106101cf576101008083540402835291602001916101f8565b820191905f5260205f20905b8154815290600101906020018083116101db57829003601f168201915b5050505050815260200160028201805461021190610825565b80601f016020809104026020016040519081016040528092919081815260200182805461023d90610825565b80156102885780601f1061025f57610100808354040283529160200191610288565b820191905f5260205f20905b81548152906001019060200180831161026b57829003601f168201915b50505050508152602001600382015481526020016004820180546102ab90610825565b80601f01602080910402602001604051908101604052809291908181526020018280546102d790610825565b80156103225780601f106102f957610100808354040283529160200191610322565b820191905f5260205f20905b81548152906001019060200180831161030557829003601f168201915b5050509183525050600582015460208201526006909101546001600160601b031660409091015292915050565b5f8a158061035b575088155b80610364575086155b8061036d575085155b80610376575083155b8061038b5750612710826001600160601b0316115b156103a95760405163a661c0e760e01b815260040160405180910390fd5b335f9081526002602090815260408083208e8452909152902054156103e157604051638cd3688160e01b815260040160405180910390fd5b5f5f81546103ee9061085d565b91905081905590508060025f336001600160a01b03166001600160a01b031681526020019081526020015f205f8d81526020019081526020015f20819055506040518060e00160405280336001600160a01b031681526020018b8b8080601f0160208091040260200160405190810160405280939291908181526020018383808284375f92019190915250505090825250604080516020601f8c018190048102820181019092528a815291810191908b908b90819084018382808284375f92019190915250505090825250602080820189905260408051601f890183900483028101830182528881529201919088908890819084018382808284375f92018290525093855250505060208083018790526001600160601b038616604093840152848252600180825292909120835181546001600160a01b0319166001600160a01b0390911617815590830151909182019061054990826108e1565b506040820151600282019061055e90826108e1565b50606082015160038201556080820151600482019061057d90826108e1565b5060a0820151600582015560c090910151600690910180546bffffffffffffffffffffffff19166001600160601b039092169190911790556040518b90339083907fb7aae76bf4fbc9926939fe5a49d407e6c40c89be4e5786248bf3d683d12880fc905f90a49a9950505050505050505050565b5f5f60408385031215610602575f5ffd5b82356001600160a01b0381168114610618575f5ffd5b946020939093013593505050565b5f60208284031215610636575f5ffd5b5035919050565b5f81518084528060208401602086015e5f602082860101526020601f19601f83011685010191505092915050565b602080825282516001600160a01b03168282015282015160e060408301525f9061069961010084018261063d565b90506040840151601f198483030160608501526106b6828261063d565b915050606084015160808401526080840151601f198483030160a08501526106de828261063d565b91505060a084015160c08401526001600160601b0360c08501511660e08401528091505092915050565b5f5f83601f840112610718575f5ffd5b50813567ffffffffffffffff81111561072f575f5ffd5b602083019150836020828501011115610746575f5ffd5b9250929050565b5f5f5f5f5f5f5f5f5f5f60e08b8d031215610766575f5ffd5b8a35995060208b013567ffffffffffffffff811115610783575f5ffd5b61078f8d828e01610708565b909a5098505060408b013567ffffffffffffffff8111156107ae575f5ffd5b6107ba8d828e01610708565b90985096505060608b0135945060808b013567ffffffffffffffff8111156107e0575f5ffd5b6107ec8d828e01610708565b90955093505060a08b0135915060c08b01356001600160601b0381168114610812575f5ffd5b809150509295989b9194979a5092959850565b600181811c9082168061083957607f821691505b60208210810361085757634e487b7160e01b5f52602260045260245ffd5b50919050565b5f6001820161087a57634e487b7160e01b5f52601160045260245ffd5b5060010190565b634e487b7160e01b5f52604160045260245ffd5b601f8211156108dc57805f5260205f20601f840160051c810160208510156108ba5750805b601f840160051c820191505b818110156108d9575f81556001016108c6565b50505b505050565b815167ffffffffffffffff8111156108fb576108fb610881565b61090f816109098454610825565b84610895565b6020601f821160018114610941575f831561092a5750848201515b5f19600385901b1c1916600184901b1784556108d9565b5f84815260208120601f198516915b828110156109705787850151825560209485019460019092019101610950565b508482101561098d57868401515f19600387901b60f8161c191681555b50505050600190811b0190555056fea26469706673582212209b14d66f6c866367c9478d28864b4bfba6a3cc1c8d5ef2541fc175e8046a546a64736f6c634300081e0033",
+  "linkReferences": {},
+  "deployedLinkReferences": {},
+  "immutableReferences": {},
+  "inputSourceName": "project/contracts/ProductRegistry.sol",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {},
+    "version": 1
+  },
+  "evm": {
+    "gasEstimates": {
+      "creation": {
+        "codeDepositCost": "502800",
+        "executionCost": "535",
+        "totalCost": "503335"
+      },
+      "external": {
+        "getProduct(uint256)": "infinite",
+        "productCount()": "2326",
+        "productIds(address,bytes32)": "2540",
+        "registerProduct(bytes32,string,string,bytes32,string,uint256,uint96)": "infinite"
+      }
+    }
+  },
+  "metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"name\":\"DuplicateProduct\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidProduct\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"UnknownProduct\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"productId\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"publisher\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"key\",\"type\":\"bytes32\"}],\"name\":\"ProductRegistered\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"productId\",\"type\":\"uint256\"}],\"name\":\"getProduct\",\"outputs\":[{\"components\":[{\"internalType\":\"address\",\"name\":\"publisher\",\"type\":\"address\"},{\"internalType\":\"string\",\"name\":\"name\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"termsURI\",\"type\":\"string\"},{\"internalType\":\"bytes32\",\"name\":\"termsHash\",\"type\":\"bytes32\"},{\"internalType\":\"string\",\"name\":\"licenseURI\",\"type\":\"string\"},{\"internalType\":\"uint256\",\"name\":\"price\",\"type\":\"uint256\"},{\"internalType\":\"uint96\",\"name\":\"royaltyBps\",\"type\":\"uint96\"}],\"internalType\":\"struct ProductRegistry.Product\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"productCount\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"productIds\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"key\",\"type\":\"bytes32\"},{\"internalType\":\"string\",\"name\":\"name\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"termsURI\",\"type\":\"string\"},{\"internalType\":\"bytes32\",\"name\":\"termsHash\",\"type\":\"bytes32\"},{\"internalType\":\"string\",\"name\":\"licenseURI\",\"type\":\"string\"},{\"internalType\":\"uint256\",\"name\":\"price\",\"type\":\"uint256\"},{\"internalType\":\"uint96\",\"name\":\"royaltyBps\",\"type\":\"uint96\"}],\"name\":\"registerProduct\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"productId\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"notice\":\"Append-only product versions. New terms require a new publisher-scoped key.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"project/contracts/ProductRegistry.sol\":\"ProductRegistry\"},\"evmVersion\":\"prague\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[\"project/:@openzeppelin/contracts/=npm/@openzeppelin/contracts@5.7.0/\"]},\"sources\":{\"project/contracts/ProductRegistry.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.24;\\n\\n/// @notice Append-only product versions. New terms require a new publisher-scoped key.\\ncontract ProductRegistry {\\n    struct Product {\\n        address publisher;\\n        string name;\\n        string termsURI;\\n        bytes32 termsHash;\\n        string licenseURI;\\n        uint256 price;\\n        uint96 royaltyBps;\\n    }\\n\\n    uint256 public productCount;\\n    mapping(uint256 => Product) private _products;\\n    mapping(address => mapping(bytes32 => uint256)) public productIds;\\n\\n    error InvalidProduct();\\n    error DuplicateProduct();\\n    error UnknownProduct();\\n    event ProductRegistered(uint256 indexed productId, address indexed publisher, bytes32 indexed key);\\n\\n    function registerProduct(\\n        bytes32 key,\\n        string calldata name,\\n        string calldata termsURI,\\n        bytes32 termsHash,\\n        string calldata licenseURI,\\n        uint256 price,\\n        uint96 royaltyBps\\n    ) external returns (uint256 productId) {\\n        if (\\n            key == bytes32(0) ||\\n            bytes(name).length == 0 ||\\n            bytes(termsURI).length == 0 ||\\n            termsHash == bytes32(0) ||\\n            bytes(licenseURI).length == 0 ||\\n            royaltyBps > 10_000\\n        ) revert InvalidProduct();\\n        if (productIds[msg.sender][key] != 0) revert DuplicateProduct();\\n        productId = ++productCount;\\n        productIds[msg.sender][key] = productId;\\n        _products[productId] = Product(msg.sender, name, termsURI, termsHash, licenseURI, price, royaltyBps);\\n        emit ProductRegistered(productId, msg.sender, key);\\n    }\\n\\n    function getProduct(uint256 productId) external view returns (Product memory) {\\n        if (_products[productId].publisher == address(0)) revert UnknownProduct();\\n        return _products[productId];\\n    }\\n}\\n\",\"keccak256\":\"0x294d46612c9d3624cf5b4401f7acfe35fb74b128706f644b557ee84dce52061c\",\"license\":\"MIT\"}},\"version\":1}",
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 8313,
+        "contract": "project/contracts/ProductRegistry.sol:ProductRegistry",
+        "label": "productCount",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 8318,
+        "contract": "project/contracts/ProductRegistry.sol:ProductRegistry",
+        "label": "_products",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_mapping(t_uint256,t_struct(Product)8311_storage)"
+      },
+      {
+        "astId": 8324,
+        "contract": "project/contracts/ProductRegistry.sol:ProductRegistry",
+        "label": "productIds",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_mapping(t_address,t_mapping(t_bytes32,t_uint256))"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bytes32": {
+        "encoding": "inplace",
+        "label": "bytes32",
+        "numberOfBytes": "32"
+      },
+      "t_mapping(t_address,t_mapping(t_bytes32,t_uint256))": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => mapping(bytes32 => uint256))",
+        "numberOfBytes": "32",
+        "value": "t_mapping(t_bytes32,t_uint256)"
+      },
+      "t_mapping(t_bytes32,t_uint256)": {
+        "encoding": "mapping",
+        "key": "t_bytes32",
+        "label": "mapping(bytes32 => uint256)",
+        "numberOfBytes": "32",
+        "value": "t_uint256"
+      },
+      "t_mapping(t_uint256,t_struct(Product)8311_storage)": {
+        "encoding": "mapping",
+        "key": "t_uint256",
+        "label": "mapping(uint256 => struct ProductRegistry.Product)",
+        "numberOfBytes": "32",
+        "value": "t_struct(Product)8311_storage"
+      },
+      "t_string_storage": {
+        "encoding": "bytes",
+        "label": "string",
+        "numberOfBytes": "32"
+      },
+      "t_struct(Product)8311_storage": {
+        "encoding": "inplace",
+        "label": "struct ProductRegistry.Product",
+        "members": [
+          {
+            "astId": 8298,
+            "contract": "project/contracts/ProductRegistry.sol:ProductRegistry",
+            "label": "publisher",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_address"
+          },
+          {
+            "astId": 8300,
+            "contract": "project/contracts/ProductRegistry.sol:ProductRegistry",
+            "label": "name",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_string_storage"
+          },
+          {
+            "astId": 8302,
+            "contract": "project/contracts/ProductRegistry.sol:ProductRegistry",
+            "label": "termsURI",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_string_storage"
+          },
+          {
+            "astId": 8304,
+            "contract": "project/contracts/ProductRegistry.sol:ProductRegistry",
+            "label": "termsHash",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_bytes32"
+          },
+          {
+            "astId": 8306,
+            "contract": "project/contracts/ProductRegistry.sol:ProductRegistry",
+            "label": "licenseURI",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_string_storage"
+          },
+          {
+            "astId": 8308,
+            "contract": "project/contracts/ProductRegistry.sol:ProductRegistry",
+            "label": "price",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 8310,
+            "contract": "project/contracts/ProductRegistry.sol:ProductRegistry",
+            "label": "royaltyBps",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_uint96"
+          }
+        ],
+        "numberOfBytes": "224"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      },
+      "t_uint96": {
+        "encoding": "inplace",
+        "label": "uint96",
+        "numberOfBytes": "12"
+      }
+    }
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "notice": "Append-only product versions. New terms require a new publisher-scoped key.",
+    "version": 1
+  },
+  "argsData": "0x",
+  "transaction": {
+    "hash": "0x726ef9ca61fe9d257f521082758c0ba854beddc4a99a8712d3f59a71d95b5a69",
+    "nonce": "0x0",
+    "origin": "0x39169085341891072a68ba8abcee459443677828"
+  },
+  "receipt": {
+    "blockHash": "0x53469134bac9b9acab1d2eb0f007f41263672a6a59bd0408e52109768139e755",
+    "blockNumber": "0xbd7986",
+    "transactionIndex": "0xf2"
+  }
+}
